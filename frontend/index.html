@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill-Barter Hub — Trade Time, Not Money</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand" onclick="App.goTo('home')">
+      <span class="nav-clock">⏳</span>
+      <span class="nav-name">SkillBarter</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">Discover</a>
+      <a href="#" class="nav-link" data-page="marketplace">Marketplace</a>
+      <a href="#" class="nav-link" data-page="wallet">Wallet</a>
+      <a href="#" class="nav-link" data-page="profile">Profile</a>
+    </div>
+    
+    <div class="nav-right" id="nav-auth-box"></div>
+  </nav>
+
+  <main class="container">
+
+    <section class="page active" id="page-home">
+      <header class="hero">
+        <h1 class="hero-title">Trade your skills,<br />no wallet required.</h1>
+        <p class="hero-subtitle">Connect with a community swapping expertise. Share an hour teaching what you love, earn an hour learning what you need.</p>
+      </header>
+      <div class="section-header">
+        <h2 class="section-title">Featured opportunities</h2>
+        <button class="btn-ghost" onclick="App.goTo('marketplace')">View all →</button>
+      </div>
+      <div class="skills-grid" id="featured-grid"></div>
+    </section>
+
+    <section class="page" id="page-marketplace">
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Find your next lesson</h2>
+      <div class="categories-bar" id="categories-bar"></div>
+      <div class="skills-grid" id="marketplace-grid" style="margin-top: 2rem;"></div>
+    </section>
+
+    <section class="page" id="page-wallet">
+      <div class="wallet-hero">
+        <div class="wallet-balance-label">Your Balance</div>
+        <div class="wallet-balance" id="wallet-balance-val">0 hours</div>
+        <p style="color: var(--ink-soft); margin-top: 0.5rem;">1 credit = 1 hour of learning or teaching</p>
+      </div>
+      <div class="wallet-stats">
+        <div class="stat-card">
+          <div class="stat-val" id="wallet-stat-earned">0h</div>
+          <div class="stat-label">Total Earned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="wallet-stat-spent">0h</div>
+          <div class="stat-label">Total Spent</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="wallet-stat-done">0</div>
+          <div class="stat-label">Sessions Done</div>
+        </div>
+      </div>
+      <div class="section-label">Transaction History</div>
+      <div class="transaction-list" id="transaction-history-list"></div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div id="profile-unauth" class="empty-state" style="padding: 4rem 2rem;">
+        <div style="font-size: 44px; margin-bottom: 1rem;">🔒</div>
+        <h3>Authentication Account Required</h3>
+        <p>Please log in or register to publish new services or perform CRUD adjustments on your skills.</p>
+        <button class="btn-primary" style="margin-top: 1.25rem;" onclick="App.openAuthModal()">Sign Into Account</button>
+      </div>
+
+      <div id="profile-auth" style="display:none;" class="profile-layout">
+        <div>
+          <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="font-family: var(--font-display); margin-bottom: 1.25rem;">Create New Skill Listing</h3>
+            <div class="form-group">
+              <input type="text" class="form-input" id="new-skill-name" placeholder="Skill title (e.g., Python Programming)" />
+              <input type="text" class="form-input" id="new-skill-emoji" placeholder="Emoji icon representation (e.g., 🐍)" />
+              <textarea class="form-input" id="new-skill-desc" rows="3" placeholder="Describe what you will teach other users during a 1-hour session..."></textarea>
+              <div class="form-row">
+                <select class="form-input" id="new-skill-cat">
+                  <option value="">Choose Category</option>
+                  <option>Technology</option><option>Design</option><option>Music</option>
+                  <option>Languages</option><option>Fitness</option><option>Cooking</option>
+                  <option>Academic</option><option>Other</option>
+                </select>
+                <input type="number" class="form-input" id="new-skill-hours" placeholder="Hrs/wk available" min="1" max="40" value="1" />
+              </div>
+              <button class="btn-primary" style="width: 100%;" onclick="App.addSkill()">Publish Skill Listing</button>
+            </div>
+          </div>
+          
+          <div class="section-label">Your Scheduled Upcoming Sessions</div>
+          <div id="upcoming-sessions-stack" class="my-skills-stack" style="margin-bottom: 2rem;"></div>
+
+          <div class="card" style="border: 1px solid #ff4d4d; background: rgba(255, 77, 77, 0.03);">
+            <h3 style="color: #ff4d4d; font-family: var(--font-display); margin-bottom: 0.5rem;">Danger Zone</h3>
+            <p style="font-size: 13px; color: var(--ink-soft); margin-bottom: 1.25rem;">Permanently delete your profile account and all listed skills. This action cannot be undone.</p>
+            
+            <button class="btn-danger-action" style="width: 100%; padding: 10px;" id="btn-trigger-delete" onclick="App.toggleDeleteVerificationView(true)">Delete My Account</button>
+            
+            <div id="delete-verification-box" style="display: none; margin-top: 1.25rem; border-top: 1px dashed rgba(255,77,77,0.3); padding-top: 1rem;">
+              <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 0.5rem;">Re-enter Password to Confirm Identity:</label>
+              <input type="password" class="form-input" id="delete-confirm-password" placeholder="Enter your current password" style="margin-bottom: 0.75rem;" />
+              <div style="display: flex; gap: 0.5rem;">
+                <button class="btn-ghost" style="flex: 1; font-size: 12px;" onclick="App.toggleDeleteVerificationView(false)">Cancel</button>
+                <button class="btn-danger-action" style="flex: 1; font-size: 12px; background: #d32f2f;" onclick="App.submitAccountDeletion()">Confirm Permanent Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="section-label" style="margin-top:0;">Your Published Skillset Offerings (CRUD Controls)</div>
+          <div id="my-crud-skills-container" class="my-skills-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay" onclick="App.closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="App.closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="auth-modal-overlay" onclick="App.closeAuthModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="App.closeAuthModal()">✕</button>
+      <div style="display:flex; gap:1rem; margin-bottom:1.5rem;">
+        <button id="auth-tab-login" class="btn-primary" style="flex:1;" onclick="App.setAuthTab('login')">Sign In</button>
+        <button id="auth-tab-register" class="btn-ghost" style="flex:1;" onclick="App.setAuthTab('register')">Register</button>
+      </div>
+      <div id="auth-login-fields">
+        <input type="email" class="form-input" id="auth-email" placeholder="Email Address" />
+        <input type="password" class="form-input" id="auth-password" placeholder="Password Key" />
+        <button class="btn-primary" style="width:100%; margin-top:1rem;" onclick="App.submitLogin()">Sign In</button>
+      </div>
+      <div id="auth-register-fields" style="display:none;">
+        <input type="text" class="form-input" id="reg-name" placeholder="Full Profile Name" />
+        <input type="email" class="form-input" id="reg-email" placeholder="Email Contact" />
+        <input type="password" class="form-input" id="reg-password" placeholder="Choose Secure Password" />
+        <button class="btn-primary" style="width:100%; margin-top:1rem;" onclick="App.submitRegister()">Complete Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
