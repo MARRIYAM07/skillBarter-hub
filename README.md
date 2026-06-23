@@ -22,4 +22,4 @@ A peer-to-peer skill exchange platform where users trade expertise without money
 4. Run `node server.js`
 
 ## Developer
-Marriyam Andeel — [LinkedIn](https://www.linkedin.com/in/marriyam-andeel) | [Portfolio](https://v0-marriyam-portfolio.vercel.app/)
+Marriyam Andeel | [LinkedIn](https://www.linkedin.com/in/marriyam-andeel) | [Portfolio](https://v0-marriyam-portfolio.vercel.app/)
